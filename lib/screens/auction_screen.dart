@@ -9,6 +9,7 @@ import '../providers/team_provider.dart';
 import '../providers/history_provider.dart';
 import '../models/player.dart';
 import '../models/team.dart';
+import '../theme.dart';
 
 class AuctionScreen extends ConsumerStatefulWidget {
   const AuctionScreen({super.key});
@@ -57,7 +58,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
           content: Text(
             '${player.name} SOLD to ${winningTeam.name} for $price!',
           ),
-          backgroundColor: Colors.green,
+          backgroundColor: accent,
         ),
       );
     } else if (state.currentPlayer != null && state.leadingTeam == null) {
@@ -89,7 +90,6 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Live Auction'),
-        backgroundColor: const Color(0xFF1B5E20),
         actions: [
           if (isAdmin)
             IconButton(
@@ -104,7 +104,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
           Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [Color(0xFF1B5E20), Color(0xFF0D47A1)],
+                colors: [pageTop, pageBottom],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
               ),
@@ -131,7 +131,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
               emissionFrequency: 0.05,
               numberOfParticles: 50,
               colors: const [
-                Colors.green,
+                accent,
                 Colors.blue,
                 Colors.yellow,
                 Colors.red,
@@ -150,7 +150,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
         child: Text(
           'Waiting for admin to start the next auction...',
           textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.white, fontSize: 20),
+          style: TextStyle(color: ink, fontSize: 20),
         ),
       ),
     );
@@ -164,7 +164,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
       return const Center(
         child: Text(
           'No more players available!',
-          style: TextStyle(color: Colors.white, fontSize: 24),
+          style: TextStyle(color: ink, fontSize: 24),
         ),
       );
     }
@@ -176,7 +176,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
           child: Text(
             'Select Next Player',
             style: TextStyle(
-              color: Colors.white,
+              color: ink,
               fontSize: 24,
               fontWeight: FontWeight.bold,
             ),
@@ -188,27 +188,27 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
             itemBuilder: (context, index) {
               final player = unsoldPlayers[index];
               return Card(
-                color: Colors.white12,
+                color: Colors.white,
                 margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: ListTile(
                   leading: const CircleAvatar(
-                    backgroundColor: Color(0xFFFFD700),
-                    child: Icon(Icons.person, color: Colors.black),
+                    backgroundColor: accent,
+                    child: Icon(Icons.person, color: Colors.white),
                   ),
                   title: Text(
                     '${index + 1}. ${player.name}',
-                    style: const TextStyle(color: Colors.white),
+                    style: const TextStyle(color: ink),
                   ),
                   subtitle: Text(
                     '${player.category} • Base Price: ${player.basePrice}',
-                    style: const TextStyle(color: Colors.white70),
+                    style: const TextStyle(color: inkSoft),
                   ),
                   trailing: ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFFFD700),
+                      backgroundColor: accent,
                     ),
                     onPressed: () {
                       ref
@@ -217,7 +217,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
                     },
                     child: const Text(
                       'Bring to Auction',
-                      style: TextStyle(color: Colors.black),
+                      style: TextStyle(color: Colors.white),
                     ),
                   ),
                 ),
@@ -248,7 +248,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
               Container(
                 padding: const EdgeInsets.all(24),
                 decoration: const BoxDecoration(
-                  color: Colors.black45,
+                  color: Colors.white,
                   borderRadius: BorderRadius.only(
                     bottomLeft: Radius.circular(32),
                     bottomRight: Radius.circular(32),
@@ -259,7 +259,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
                 Text(
                   player.category.toUpperCase(),
                   style: const TextStyle(
-                    color: Color(0xFFFFD700),
+                    color: accent,
                     fontSize: 16,
                     letterSpacing: 2,
                     fontWeight: FontWeight.bold,
@@ -269,7 +269,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
                 Text(
                   player.name,
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: ink,
                     fontSize: 36,
                     fontWeight: FontWeight.bold,
                   ),
@@ -282,12 +282,12 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
                       children: [
                         const Text(
                           'Current Bid',
-                          style: TextStyle(color: Colors.white70, fontSize: 16),
+                          style: TextStyle(color: inkSoft, fontSize: 16),
                         ),
                         Text(
                           '${state.currentBid} (Next +5000)',
                           style: const TextStyle(
-                            color: Colors.white,
+                            color: ink,
                             fontSize: 28,
                             fontWeight: FontWeight.bold,
                           ),
@@ -297,7 +297,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
                           Text(
                             state.leadingTeam!.name,
                             style: const TextStyle(
-                              color: Color(0xFFFFD700),
+                              color: accent,
                               fontSize: 16,
                             ),
                           ),
@@ -313,7 +313,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
                             border: Border.all(
                               color: state.timeRemaining <= 5
                                   ? Colors.red
-                                  : Colors.green,
+                                  : accent,
                               width: 4,
                             ),
                           ),
@@ -323,7 +323,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
                               style: TextStyle(
                                 color: state.timeRemaining <= 5
                                     ? Colors.red
-                                    : Colors.white,
+                                    : ink,
                                 fontSize: 36,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -354,7 +354,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
                     fontSize: 80,
                     fontWeight: FontWeight.bold,
                     color: state.leadingTeam != null ? Colors.redAccent : Colors.grey,
-                    shadows: const [Shadow(color: Colors.black, blurRadius: 10)],
+                    shadows: const [Shadow(color: Color(0x22000000), blurRadius: 10)],
                   ),
                 )
                 .animate()
@@ -377,7 +377,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
               ),
               child: const Text(
                 'Your account has no team assigned yet. Ask admin to set users/{uid}.teamId in Firestore.',
-                style: TextStyle(color: Colors.white),
+                style: TextStyle(color: ink),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -410,14 +410,14 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
               padding: const EdgeInsets.all(16.0),
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFF1B5E20),
+ backgroundColor: accent,
                   minimumSize: const Size.fromHeight(50),
                 ),
                 onPressed: () =>
                     ref.read(auctionProvider.notifier).resetAuction(),
                 child: const Text(
                   'Next Auction',
-                  style: TextStyle(color: Colors.white, fontSize: 18),
+                  style: TextStyle(color: ink, fontSize: 18),
                 ),
               ),
             ),
@@ -449,11 +449,11 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
     return Container(
       decoration: BoxDecoration(
         color: isLeading
-            ? const Color(0xFF1B5E20).withValues(alpha: 0.8)
-            : Colors.black45,
+            ? pageTop
+            : Colors.white,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: isLeading ? const Color(0xFFFFD700) : Colors.white24,
+          color: isLeading ? accent : lineBlue,
           width: isLeading ? 2 : 1,
         ),
       ),
@@ -464,7 +464,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
           Text(
             team.name,
             style: const TextStyle(
-              color: Colors.white,
+              color: ink,
               fontSize: 18,
               fontWeight: FontWeight.bold,
             ),
@@ -474,7 +474,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
             const Text(
               'YOUR TEAM',
               style: TextStyle(
-                color: Color(0xFFFFD700),
+                color: accent,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
               ),
@@ -483,7 +483,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
             'Live Purse: $livePurse pts',
             style: TextStyle(
               color: canBid || isLeading
-                  ? Colors.greenAccent
+                  ? winGreen
                   : Colors.redAccent,
               fontSize: 14,
             ),
@@ -494,7 +494,7 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
             const Text(
               'LEADING',
               style: TextStyle(
-                color: Color(0xFFFFD700),
+                color: accent,
                 fontWeight: FontWeight.bold,
                 fontSize: 20,
               ),
@@ -521,9 +521,9 @@ class _AuctionScreenState extends ConsumerState<AuctionScreen> {
                     }
                   : null,
               style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFFFD700),
+                backgroundColor: accent,
               ),
-              child: const Text('+5000', style: TextStyle(color: Colors.black)),
+              child: const Text('+5000', style: TextStyle(color: Colors.white)),
             ),
           ],
         ],

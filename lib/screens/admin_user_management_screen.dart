@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/admin_user_provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/team_provider.dart';
+import '../theme.dart';
 
 class AdminUserManagementScreen extends ConsumerWidget {
   const AdminUserManagementScreen({super.key});
@@ -21,7 +22,7 @@ class AdminUserManagementScreen extends ConsumerWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('Cancel', style: TextStyle(color: Colors.white54)),
+            child: const Text('Cancel', style: TextStyle(color: inkSoft)),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(backgroundColor: Colors.red),
@@ -45,7 +46,7 @@ class AdminUserManagementScreen extends ConsumerWidget {
                 }
               }
             },
-            child: const Text('RESET', style: TextStyle(color: Colors.white)),
+            child: const Text('RESET', style: TextStyle(color: ink)),
           ),
         ],
       ),
@@ -61,7 +62,6 @@ class AdminUserManagementScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('User Access Management'),
-        backgroundColor: const Color(0xFF1B5E20),
         actions: [
           IconButton(
             icon: const Icon(Icons.warning_amber_rounded, color: Colors.orange),
@@ -73,7 +73,7 @@ class AdminUserManagementScreen extends ConsumerWidget {
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF1B5E20), Color(0xFF0D47A1)],
+            colors: [pageTop, pageBottom],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -81,12 +81,12 @@ class AdminUserManagementScreen extends ConsumerWidget {
         child: usersAsync.when(
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (error, stack) => Center(
-            child: Text('Error: $error', style: const TextStyle(color: Colors.white)),
+            child: Text('Error: $error', style: const TextStyle(color: ink)),
           ),
           data: (users) {
             if (users.isEmpty) {
               return const Center(
-                child: Text('No user profiles yet.', style: TextStyle(color: Colors.white)),
+                child: Text('No user profiles yet.', style: TextStyle(color: ink)),
               );
             }
 
@@ -95,7 +95,7 @@ class AdminUserManagementScreen extends ConsumerWidget {
               itemBuilder: (context, index) {
                 final user = users[index];
                 return Card(
-                  color: Colors.black26,
+                  color: Colors.white,
                   margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                   child: Padding(
                     padding: const EdgeInsets.all(12),
@@ -105,14 +105,14 @@ class AdminUserManagementScreen extends ConsumerWidget {
                         Text(
                           user.email.isEmpty ? user.uid : user.email,
                           style: const TextStyle(
-                            color: Colors.white,
+                            color: ink,
                             fontWeight: FontWeight.bold,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           'UID: ${user.uid}${currentUser?.uid == user.uid ? ' (You)' : ''}',
-                          style: const TextStyle(color: Colors.white60, fontSize: 12),
+                          style: const TextStyle(color: inkSoft, fontSize: 12),
                         ),
                         const SizedBox(height: 10),
                         Row(
@@ -120,13 +120,13 @@ class AdminUserManagementScreen extends ConsumerWidget {
                             Expanded(
                               child: DropdownButtonFormField<String>(
                                 initialValue: user.role,
-                                dropdownColor: const Color(0xFF1B5E20),
-                                style: const TextStyle(color: Colors.white),
+                                dropdownColor: Colors.white,
+                                style: const TextStyle(color: ink),
                                 decoration: const InputDecoration(
                                   labelText: 'Role',
-                                  labelStyle: TextStyle(color: Colors.white70),
+                                  labelStyle: TextStyle(color: inkSoft),
                                   enabledBorder: OutlineInputBorder(
-                                    borderSide: BorderSide(color: Colors.white30),
+                                    borderSide: BorderSide(color: lineBlue),
                                   ),
                                 ),
                                 items: const [
@@ -149,13 +149,13 @@ class AdminUserManagementScreen extends ConsumerWidget {
                             Expanded(
                               child: DropdownButtonFormField<String?>(
                                 initialValue: user.teamId,
-                                dropdownColor: const Color(0xFF1B5E20),
-                                style: const TextStyle(color: Colors.white),
+                                dropdownColor: Colors.white,
+                                style: const TextStyle(color: ink),
                                 decoration: const InputDecoration(
                                   labelText: 'Team',
-                                  labelStyle: TextStyle(color: Colors.white70),
+                                  labelStyle: TextStyle(color: inkSoft),
                                   enabledBorder: OutlineInputBorder(
-                                    borderSide: BorderSide(color: Colors.white30),
+                                    borderSide: BorderSide(color: lineBlue),
                                   ),
                                 ),
                                 items: [

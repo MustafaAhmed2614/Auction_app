@@ -67,7 +67,7 @@ class AdminUserActions {
     }
 
     // Delete history
-    final historySnap = await firestore.collection('auction_history').get();
+    final historySnap = await firestore.collection('auction_results').get();
     for (var doc in historySnap.docs) {
       futures.add(doc.reference.delete());
     }

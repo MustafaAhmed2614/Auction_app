@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/team_provider.dart';
 import '../providers/history_provider.dart';
 import '../providers/player_provider.dart';
+import '../theme.dart';
 
 class StatisticsScreen extends ConsumerWidget {
   const StatisticsScreen({super.key});
@@ -21,12 +22,11 @@ class StatisticsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('BPL Statistics'),
-        backgroundColor: const Color(0xFF1B5E20),
       ),
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF1B5E20), Color(0xFF0D47A1)],
+            colors: [pageTop, pageBottom],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -34,12 +34,12 @@ class StatisticsScreen extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            _buildStatCard('Most Expensive Player', mostExpensive != null ? '${mostExpensive.player.name} (${mostExpensive.finalPrice} pts)' : 'N/A', Icons.monetization_on, Colors.amber),
-            _buildStatCard('Total Points Spent', '$totalSpent pts', Icons.account_balance_wallet, Colors.greenAccent),
-            _buildStatCard('Players Sold vs Unsold', '$playersSold Sold / $playersUnsold Unsold', Icons.people, Colors.blueAccent),
+            _buildStatCard('Most Expensive Player', mostExpensive != null ? '${mostExpensive.player.name} (${mostExpensive.finalPrice} pts)' : 'N/A', Icons.monetization_on, warnOrange),
+            _buildStatCard('Total Points Spent', '$totalSpent pts', Icons.account_balance_wallet, winGreen),
+            _buildStatCard('Players Sold vs Unsold', '$playersSold Sold / $playersUnsold Unsold', Icons.people, accent),
             
             const SizedBox(height: 24),
-            const Text('Remaining Budgets', style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+            const Text('Remaining Budgets', style: TextStyle(color: ink, fontSize: 24, fontWeight: FontWeight.bold)),
             const SizedBox(height: 16),
             
             ...teams.map((t) => Padding(
@@ -47,8 +47,8 @@ class StatisticsScreen extends ConsumerWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                   Text(t.name, style: const TextStyle(color: Colors.white, fontSize: 18)),
-                   Text('${t.remainingPoints} pts', style: const TextStyle(color: Color(0xFFFFD700), fontSize: 18, fontWeight: FontWeight.bold)),
+                   Text(t.name, style: const TextStyle(color: ink, fontSize: 18)),
+                   Text('${t.remainingPoints} pts', style: const TextStyle(color: accent, fontSize: 18, fontWeight: FontWeight.bold)),
                 ],
               ),
             )),
@@ -60,7 +60,7 @@ class StatisticsScreen extends ConsumerWidget {
 
   Widget _buildStatCard(String title, String value, IconData icon, Color iconColor) {
     return Card(
-      color: Colors.white12,
+      color: Colors.white,
       margin: const EdgeInsets.only(bottom: 16),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
@@ -73,9 +73,9 @@ class StatisticsScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: const TextStyle(color: Colors.white70, fontSize: 14)),
+                  Text(title, style: const TextStyle(color: inkSoft, fontSize: 14)),
                   const SizedBox(height: 4),
-                  Text(value, style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+                  Text(value, style: const TextStyle(color: ink, fontSize: 20, fontWeight: FontWeight.bold)),
                 ],
               ),
             ),

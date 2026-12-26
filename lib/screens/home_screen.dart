@@ -10,6 +10,8 @@ import 'points_table_screen.dart';
 import 'player_management_screen.dart';
 import 'admin_user_management_screen.dart';
 import 'team_owner_panel_screen.dart';
+import '../scoring/screens/tournaments_screen.dart';
+import '../theme.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -21,7 +23,6 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: const Color(0xFF1B5E20),
         title: Text(isAdmin ? 'Admin Panel' : 'Viewer Panel'),
         actions: [
           IconButton(
@@ -36,10 +37,7 @@ class HomeScreen extends ConsumerWidget {
         width: double.infinity,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [
-              Color(0xFF1B5E20),
-              Color(0xFF0D47A1),
-            ], // Green to Dark Blue
+            colors: [pageTop, pageBottom], // Green to Dark Blue
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -56,10 +54,10 @@ class HomeScreen extends ConsumerWidget {
                     width: 150,
                     height: 150,
                     decoration: BoxDecoration(
-                      color: Colors.white24,
+                      color: lineBlue,
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: const Color(0xFFFFD700),
+                        color: accent,
                         width: 3,
                       ), // Gold border
                     ),
@@ -67,7 +65,7 @@ class HomeScreen extends ConsumerWidget {
                       child: Icon(
                         Icons.sports_cricket,
                         size: 80,
-                        color: Color(0xFFFFD700),
+                        color: accent,
                       ),
                     ),
                   ),
@@ -77,7 +75,7 @@ class HomeScreen extends ConsumerWidget {
                     style: TextStyle(
                       fontSize: 64,
                       fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      color: ink,
                       letterSpacing: 4,
                     ),
                   ),
@@ -86,7 +84,7 @@ class HomeScreen extends ConsumerWidget {
                     style: TextStyle(
                       fontSize: 24,
                       fontWeight: FontWeight.w500,
-                      color: Color(0xFFFFD700),
+                      color: accent,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -96,7 +94,7 @@ class HomeScreen extends ConsumerWidget {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white24,
+                      color: lineBlue,
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: const Text(
@@ -104,12 +102,25 @@ class HomeScreen extends ConsumerWidget {
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        color: ink,
                         letterSpacing: 2,
                       ),
                     ),
                   ),
-                  const SizedBox(height: 60),
+                  const SizedBox(height: 40),
+                  _buildMenuButton(
+                    context,
+                    title: 'Cricket Scoring',
+                    icon: Icons.scoreboard,
+                    onTap: () => Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const TournamentsScreen(),
+                      ),
+                    ),
+                    isPrimary: true,
+                  ),
+                  const SizedBox(height: 16),
                   _buildMenuButton(
                     context,
                     title: isAdmin ? 'Start Auction' : 'Live Auction',
@@ -118,7 +129,6 @@ class HomeScreen extends ConsumerWidget {
                       context,
                       MaterialPageRoute(builder: (_) => const AuctionScreen()),
                     ),
-                    isPrimary: true,
                   ),
                   const SizedBox(height: 16),
                   _buildMenuButton(
@@ -175,7 +185,7 @@ class HomeScreen extends ConsumerWidget {
                   const Text(
                     'TOURNAMENT',
                     style: TextStyle(
-                      color: Colors.white54,
+                      color: inkSoft,
                       letterSpacing: 2,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -214,7 +224,7 @@ class HomeScreen extends ConsumerWidget {
                   const Text(
                     'AUCTION HISTORY',
                     style: TextStyle(
-                      color: Colors.white54,
+                      color: inkSoft,
                       letterSpacing: 2,
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -272,18 +282,18 @@ class HomeScreen extends ConsumerWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
           decoration: BoxDecoration(
-            color: Colors.white12,
+            color: Colors.white,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.white30),
+            border: Border.all(color: lineBlue),
           ),
           child: Row(
             children: [
-              Icon(icon, color: Colors.white, size: 20),
+              Icon(icon, color: ink, size: 20),
               const SizedBox(width: 8),
               Text(
                 title,
                 style: const TextStyle(
-                  color: Colors.white,
+                  color: ink,
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
                 ),
@@ -312,15 +322,15 @@ class HomeScreen extends ConsumerWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
             decoration: BoxDecoration(
-              color: isPrimary ? const Color(0xFFFFD700) : Colors.white12,
+              color: isPrimary ? accent : Colors.white,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: isPrimary ? Colors.transparent : Colors.white30,
+                color: isPrimary ? Colors.transparent : lineBlue,
               ),
               boxShadow: isPrimary
                   ? [
                       BoxShadow(
-                        color: const Color(0xFFFFD700).withValues(alpha: 0.3),
+                        color: accent.withValues(alpha: 0.3),
                         blurRadius: 10,
                         offset: const Offset(0, 4),
                       ),
@@ -330,14 +340,14 @@ class HomeScreen extends ConsumerWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(icon, color: isPrimary ? Colors.black87 : Colors.white),
+                Icon(icon, color: isPrimary ? Colors.white : ink),
                 const SizedBox(width: 12),
                 Text(
                   title,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
-                    color: isPrimary ? Colors.black87 : Colors.white,
+                    color: isPrimary ? Colors.white : ink,
                   ),
                 ),
               ],

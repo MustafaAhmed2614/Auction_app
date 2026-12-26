@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/auth_provider.dart';
 import '../providers/player_provider.dart';
+import '../theme.dart';
 
 class PlayerManagementScreen extends ConsumerStatefulWidget {
   const PlayerManagementScreen({super.key});
@@ -48,12 +49,11 @@ class _PlayerManagementScreenState
     return Scaffold(
       appBar: AppBar(
         title: Text(isAdmin ? 'Manage Players' : 'Players List'),
-        backgroundColor: const Color(0xFF1B5E20),
       ),
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF1B5E20), Color(0xFF0D47A1)],
+            colors: [pageTop, pageBottom],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -66,7 +66,7 @@ class _PlayerManagementScreenState
                 padding: EdgeInsets.all(12),
                 child: Text(
                   'Only admin can add or delete players.',
-                  style: TextStyle(color: Colors.white70),
+                  style: TextStyle(color: inkSoft),
                 ),
               ),
             Expanded(
@@ -79,14 +79,14 @@ class _PlayerManagementScreenState
                       backgroundColor: _getCategoryColor(player.category),
                       child: Text(
                         player.name[0],
-                        style: const TextStyle(color: Colors.white),
+                        style: const TextStyle(color: ink),
                       ),
                     ),
                     title: Row(
                       children: [
                         Text(
                           '${index + 1}. ${player.name}',
-                          style: const TextStyle(color: Colors.white),
+                          style: const TextStyle(color: ink),
                         ),
                         const SizedBox(width: 8),
                         if (player.isSold)
@@ -115,7 +115,7 @@ class _PlayerManagementScreenState
                               vertical: 2,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.green.withValues(alpha: 0.8),
+                              color: accent.withValues(alpha: 0.8),
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: const Text(
@@ -131,7 +131,7 @@ class _PlayerManagementScreenState
                     ),
                     subtitle: Text(
                       '${player.category} • Base: ${player.basePrice}',
-                      style: const TextStyle(color: Colors.white70),
+                      style: const TextStyle(color: inkSoft),
                     ),
                     trailing: IconButton(
                       icon: const Icon(Icons.delete, color: Colors.redAccent),
@@ -156,20 +156,20 @@ class _PlayerManagementScreenState
   Widget _buildAddPlayerForm() {
     return Container(
       padding: const EdgeInsets.all(16),
-      color: Colors.black26,
+      color: Colors.white,
       child: Column(
         children: [
           TextField(
             controller: _nameController,
-            style: const TextStyle(color: Colors.white),
+            style: const TextStyle(color: ink),
             decoration: const InputDecoration(
               labelText: 'Player Name',
-              labelStyle: TextStyle(color: Colors.white70),
+              labelStyle: TextStyle(color: inkSoft),
               enabledBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: Colors.white30),
+                borderSide: BorderSide(color: lineBlue),
               ),
               focusedBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: Color(0xFFFFD700)),
+                borderSide: BorderSide(color: accent),
               ),
             ),
           ),
@@ -179,13 +179,13 @@ class _PlayerManagementScreenState
               Expanded(
                 child: DropdownButtonFormField<String>(
                   initialValue: _selectedCategory,
-                  dropdownColor: const Color(0xFF1B5E20),
-                  style: const TextStyle(color: Colors.white),
+                  dropdownColor: Colors.white,
+                  style: const TextStyle(color: ink),
                   decoration: const InputDecoration(
                     labelText: 'Category',
-                    labelStyle: TextStyle(color: Colors.white70),
+                    labelStyle: TextStyle(color: inkSoft),
                     enabledBorder: OutlineInputBorder(
-                      borderSide: BorderSide(color: Colors.white30),
+                      borderSide: BorderSide(color: lineBlue),
                     ),
                   ),
                   items: _categoryPrices.keys.map((String category) {
@@ -208,8 +208,8 @@ class _PlayerManagementScreenState
               ElevatedButton(
                 onPressed: _addPlayer,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xFFFFD700),
-                  foregroundColor: Colors.black,
+                  backgroundColor: accent,
+                  foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(
                     vertical: 16,
                     horizontal: 24,
@@ -229,11 +229,11 @@ class _PlayerManagementScreenState
       case 'Platinum':
         return Colors.deepPurple;
       case 'Gold':
-        return const Color(0xFFFFD700);
+        return accent;
       case 'Silver':
         return Colors.grey;
       case 'Emerging':
-        return Colors.greenAccent;
+        return winGreen;
       default:
         return Colors.blue;
     }

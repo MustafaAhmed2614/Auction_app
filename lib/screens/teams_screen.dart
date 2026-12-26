@@ -5,6 +5,7 @@ import '../providers/team_provider.dart';
 import '../providers/history_provider.dart';
 import '../models/team.dart';
 import 'squad_screen.dart';
+import '../theme.dart';
 
 class TeamsScreen extends ConsumerWidget {
   const TeamsScreen({super.key});
@@ -19,12 +20,11 @@ class TeamsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('BPL Teams'),
-        backgroundColor: const Color(0xFF1B5E20),
       ),
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF1B5E20), Color(0xFF0D47A1)],
+            colors: [pageTop, pageBottom],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -37,11 +37,11 @@ class TeamsScreen extends ConsumerWidget {
 
             Widget buildCard() {
               return Card(
-                color: Colors.white12,
+                color: Colors.white,
                 margin: const EdgeInsets.only(bottom: 16),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
-                  side: const BorderSide(color: Colors.white24, width: 1),
+                  side: const BorderSide(color: lineBlue, width: 1),
                 ),
                 child: InkWell(
                   onTap: () {
@@ -61,11 +61,11 @@ class TeamsScreen extends ConsumerWidget {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: Colors.white,
-                            border: Border.all(color: const Color(0xFFFFD700), width: 2),
+                            border: Border.all(color: accent, width: 2),
                           ),
                           child: const Icon(
                             Icons.shield,
-                            color: Color(0xFF1B5E20),
+                            color: accent,
                             size: 30,
                           ),
                         ),
@@ -79,7 +79,7 @@ class TeamsScreen extends ConsumerWidget {
                                 style: const TextStyle(
                                   fontSize: 20,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.white,
+                                  color: ink,
                                 ),
                               ),
                               const SizedBox(height: 4),
@@ -87,7 +87,7 @@ class TeamsScreen extends ConsumerWidget {
                                 'Budget: ${team.remainingPoints} pts',
                                 style: const TextStyle(
                                   fontSize: 16,
-                                  color: Color(0xFFFFD700),
+                                  color: accent,
                                   fontWeight: FontWeight.w600,
                                 ),
                               ),
@@ -96,13 +96,13 @@ class TeamsScreen extends ConsumerWidget {
                         ),
                         if (isAdmin)
                           IconButton(
-                            icon: const Icon(Icons.edit, color: Colors.white70),
+                            icon: const Icon(Icons.edit, color: inkSoft),
                             onPressed: () {
                               _showEditTeamDialog(context, ref, team, isAuctionStarted);
                             },
                           ),
                         if (!isAdmin)
-                          const Icon(Icons.chevron_right, color: Colors.white54),
+                          const Icon(Icons.chevron_right, color: inkSoft),
                       ],
                     ),
                   ),
@@ -120,7 +120,7 @@ class TeamsScreen extends ConsumerWidget {
                 alignment: Alignment.centerRight,
                 padding: const EdgeInsets.only(right: 20),
                 color: Colors.red,
-                child: const Icon(Icons.delete, color: Colors.white),
+                child: const Icon(Icons.delete, color: ink),
               ),
               onDismissed: (_) {
                 ref.read(teamProvider.notifier).deleteTeam(team.id);
@@ -136,8 +136,8 @@ class TeamsScreen extends ConsumerWidget {
       floatingActionButton: isAdmin
           ? FloatingActionButton(
               onPressed: () => _showAddTeamDialog(context, ref),
-              backgroundColor: const Color(0xFFFFD700),
-              child: const Icon(Icons.add, color: Colors.black),
+              backgroundColor: accent,
+              child: const Icon(Icons.add, color: Colors.white),
             )
           : null,
     );
@@ -170,7 +170,7 @@ class TeamsScreen extends ConsumerWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel', style: TextStyle(color: Colors.white54)),
+              child: const Text('Cancel', style: TextStyle(color: inkSoft)),
             ),
             ElevatedButton(
               onPressed: () {
@@ -181,8 +181,8 @@ class TeamsScreen extends ConsumerWidget {
                   Navigator.pop(context);
                 }
               },
-              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFFFD700)),
-              child: const Text('Save', style: TextStyle(color: Colors.black)),
+              style: ElevatedButton.styleFrom(backgroundColor: accent),
+              child: const Text('Save', style: TextStyle(color: Colors.white)),
             ),
           ],
         );
@@ -223,7 +223,7 @@ class TeamsScreen extends ConsumerWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: const Text('Cancel', style: TextStyle(color: Colors.white54)),
+              child: const Text('Cancel', style: TextStyle(color: inkSoft)),
             ),
             ElevatedButton(
               onPressed: () {
@@ -241,8 +241,8 @@ class TeamsScreen extends ConsumerWidget {
                 
                 Navigator.pop(context);
               },
-              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFFFD700)),
-              child: const Text('Save', style: TextStyle(color: Colors.black)),
+              style: ElevatedButton.styleFrom(backgroundColor: accent),
+              child: const Text('Save', style: TextStyle(color: Colors.white)),
             ),
           ],
         );

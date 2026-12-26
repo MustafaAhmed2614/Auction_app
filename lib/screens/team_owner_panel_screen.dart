@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/player.dart';
 import '../providers/player_provider.dart';
 import '../providers/team_owner_provider.dart';
+import '../theme.dart';
 
 class TeamOwnerPanelScreen extends ConsumerStatefulWidget {
   const TeamOwnerPanelScreen({super.key});
@@ -39,7 +40,6 @@ class _TeamOwnerPanelScreenState extends ConsumerState<TeamOwnerPanelScreen>
     return Scaffold(
       appBar: AppBar(
         title: Text(myTeam == null ? 'Team Owner Panel' : '${myTeam.name} Panel'),
-        backgroundColor: const Color(0xFF1B5E20),
         bottom: TabBar(
           controller: _tabController,
           isScrollable: true,
@@ -54,7 +54,7 @@ class _TeamOwnerPanelScreenState extends ConsumerState<TeamOwnerPanelScreen>
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF1B5E20), Color(0xFF0D47A1)],
+            colors: [pageTop, pageBottom],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -66,7 +66,7 @@ class _TeamOwnerPanelScreenState extends ConsumerState<TeamOwnerPanelScreen>
                   child: Text(
                     'No team is assigned to your account yet. Ask admin to set users/{uid}.teamId.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.white, fontSize: 18),
+                    style: TextStyle(color: ink, fontSize: 18),
                   ),
                 ),
               )
@@ -114,21 +114,21 @@ class _StatTile extends StatelessWidget {
       width: 82,
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
       decoration: BoxDecoration(
-        color: Colors.black26,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: Colors.white24),
+        border: Border.all(color: lineBlue),
       ),
       child: Column(
         children: [
           Text(
             title,
-            style: const TextStyle(color: Colors.white70, fontSize: 11),
+            style: const TextStyle(color: inkSoft, fontSize: 11),
           ),
           const SizedBox(height: 4),
           Text(
             value,
             style: const TextStyle(
-              color: Color(0xFFFFD700),
+              color: accent,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -154,7 +154,7 @@ class _OverviewTab extends ConsumerWidget {
         const Text(
           'My Squad',
           style: TextStyle(
-            color: Colors.white,
+            color: ink,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -164,23 +164,23 @@ class _OverviewTab extends ConsumerWidget {
           (p) => ListTile(
             dense: true,
             contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-            title: Text(p.name, style: const TextStyle(color: Colors.white)),
+            title: Text(p.name, style: const TextStyle(color: ink)),
             subtitle: Text(
               p.category,
-              style: const TextStyle(color: Colors.white70),
+              style: const TextStyle(color: inkSoft),
             ),
           ),
         ),
         if (squad.isEmpty)
           const Padding(
             padding: EdgeInsets.all(12),
-            child: Text('No players bought yet.', style: TextStyle(color: Colors.white70)),
+            child: Text('No players bought yet.', style: TextStyle(color: inkSoft)),
           ),
         const SizedBox(height: 16),
         const Text(
           'Watchlist Targets',
           style: TextStyle(
-            color: Colors.white,
+            color: ink,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -190,23 +190,23 @@ class _OverviewTab extends ConsumerWidget {
           (p) => ListTile(
             dense: true,
             contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-            title: Text(p.name, style: const TextStyle(color: Colors.white)),
+            title: Text(p.name, style: const TextStyle(color: ink)),
             subtitle: Text(
               '${p.category} - Base ${p.basePrice}',
-              style: const TextStyle(color: Colors.white70),
+              style: const TextStyle(color: inkSoft),
             ),
           ),
         ),
         if (watchlistPlayers.isEmpty)
           const Padding(
             padding: EdgeInsets.all(12),
-            child: Text('No watchlist players yet.', style: TextStyle(color: Colors.white70)),
+            child: Text('No watchlist players yet.', style: TextStyle(color: inkSoft)),
           ),
         const SizedBox(height: 16),
         const Text(
           'Available Market',
           style: TextStyle(
-            color: Colors.white,
+            color: ink,
             fontSize: 18,
             fontWeight: FontWeight.bold,
           ),
@@ -216,10 +216,10 @@ class _OverviewTab extends ConsumerWidget {
           (p) => ListTile(
             dense: true,
             contentPadding: const EdgeInsets.symmetric(horizontal: 8),
-            title: Text(p.name, style: const TextStyle(color: Colors.white)),
+            title: Text(p.name, style: const TextStyle(color: ink)),
             subtitle: Text(
               '${p.category} - Base ${p.basePrice}',
-              style: const TextStyle(color: Colors.white70),
+              style: const TextStyle(color: inkSoft),
             ),
           ),
         ),
@@ -248,7 +248,7 @@ class _WatchlistTab extends ConsumerWidget {
       return const Center(
         child: Text(
           'No unsold players available for watchlist.',
-          style: TextStyle(color: Colors.white70),
+          style: TextStyle(color: inkSoft),
         ),
       );
     }
@@ -268,12 +268,12 @@ class _WatchlistTab extends ConsumerWidget {
               shouldWatch: value,
             );
           },
-          title: Text(player.name, style: const TextStyle(color: Colors.white)),
+          title: Text(player.name, style: const TextStyle(color: ink)),
           subtitle: Text(
             '${player.category} - Base ${player.basePrice}',
-            style: const TextStyle(color: Colors.white70),
+            style: const TextStyle(color: inkSoft),
           ),
-          activeThumbColor: const Color(0xFFFFD700),
+          activeThumbColor: accent,
         );
       },
     );
@@ -349,7 +349,7 @@ class _PlannerTabState extends ConsumerState<_PlannerTab> {
         const SizedBox(height: 12),
         Text(
           'Planned Total: $totalPlan | Purse: $teamPurse',
-          style: const TextStyle(color: Colors.white, fontSize: 16),
+          style: const TextStyle(color: ink, fontSize: 16),
         ),
         const SizedBox(height: 8),
         if (overflow > 0)
@@ -360,7 +360,7 @@ class _PlannerTabState extends ConsumerState<_PlannerTab> {
         else
           const Text(
             'Budget plan is within purse.',
-            style: TextStyle(color: Colors.greenAccent),
+            style: TextStyle(color: winGreen),
           ),
         const SizedBox(height: 16),
         ElevatedButton(
@@ -380,8 +380,8 @@ class _PlannerTabState extends ConsumerState<_PlannerTab> {
             );
           },
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFFFD700),
-            foregroundColor: Colors.black,
+            backgroundColor: accent,
+            foregroundColor: Colors.white,
           ),
           child: const Text('Save Plan'),
         ),
@@ -395,15 +395,15 @@ class _PlannerTabState extends ConsumerState<_PlannerTab> {
       child: TextField(
         controller: controller,
         keyboardType: TextInputType.number,
-        style: const TextStyle(color: Colors.white),
+        style: const TextStyle(color: ink),
         decoration: InputDecoration(
           labelText: '$label Budget',
-          labelStyle: const TextStyle(color: Colors.white70),
+          labelStyle: const TextStyle(color: inkSoft),
           enabledBorder: const OutlineInputBorder(
-            borderSide: BorderSide(color: Colors.white30),
+            borderSide: BorderSide(color: lineBlue),
           ),
           focusedBorder: const OutlineInputBorder(
-            borderSide: BorderSide(color: Color(0xFFFFD700)),
+            borderSide: BorderSide(color: accent),
           ),
         ),
       ),
@@ -461,13 +461,13 @@ class _NotesTabState extends ConsumerState<_NotesTab> {
       children: [
         DropdownButtonFormField<String>(
           initialValue: _selectedPlayerId,
-          dropdownColor: const Color(0xFF1B5E20),
-          style: const TextStyle(color: Colors.white),
+          dropdownColor: Colors.white,
+          style: const TextStyle(color: ink),
           decoration: const InputDecoration(
             labelText: 'Select Player',
-            labelStyle: TextStyle(color: Colors.white70),
+            labelStyle: TextStyle(color: inkSoft),
             enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: Colors.white30),
+              borderSide: BorderSide(color: lineBlue),
             ),
           ),
           items: players
@@ -489,15 +489,15 @@ class _NotesTabState extends ConsumerState<_NotesTab> {
           controller: _noteController,
           minLines: 4,
           maxLines: 6,
-          style: const TextStyle(color: Colors.white),
+          style: const TextStyle(color: ink),
           decoration: const InputDecoration(
             labelText: 'Private Notes',
-            labelStyle: TextStyle(color: Colors.white70),
+            labelStyle: TextStyle(color: inkSoft),
             enabledBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: Colors.white30),
+              borderSide: BorderSide(color: lineBlue),
             ),
             focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: Color(0xFFFFD700)),
+              borderSide: BorderSide(color: accent),
             ),
           ),
         ),
@@ -517,8 +517,8 @@ class _NotesTabState extends ConsumerState<_NotesTab> {
                   );
                 },
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xFFFFD700),
-            foregroundColor: Colors.black,
+            backgroundColor: accent,
+            foregroundColor: Colors.white,
           ),
           child: const Text('Save Note'),
         ),

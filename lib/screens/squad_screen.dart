@@ -7,6 +7,7 @@ import '../models/auction_result.dart';
 
 import '../providers/player_provider.dart';
 import '../providers/team_provider.dart';
+import '../theme.dart';
 
 class SquadScreen extends ConsumerWidget {
   final Team team;
@@ -170,7 +171,6 @@ class SquadScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text('${currentTeam.name} Squad'),
-        backgroundColor: const Color(0xFF1B5E20),
         actions: [
           if (isAdmin)
             IconButton(
@@ -183,7 +183,7 @@ class SquadScreen extends ConsumerWidget {
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF1B5E20), Color(0xFF0D47A1)],
+            colors: [pageTop, pageBottom],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -192,7 +192,7 @@ class SquadScreen extends ConsumerWidget {
           children: [
             Container(
               padding: const EdgeInsets.all(24),
-              color: Colors.black26,
+              color: Colors.white,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -201,12 +201,12 @@ class SquadScreen extends ConsumerWidget {
                     children: [
                       const Text(
                         'Remaining Budget',
-                        style: TextStyle(color: Colors.white70, fontSize: 16),
+                        style: TextStyle(color: inkSoft, fontSize: 16),
                       ),
                       Text(
                         '${currentTeam.remainingPoints} pts',
                         style: const TextStyle(
-                          color: Color(0xFFFFD700),
+                          color: accent,
                           fontSize: 28,
                           fontWeight: FontWeight.bold,
                         ),
@@ -218,12 +218,12 @@ class SquadScreen extends ConsumerWidget {
                     children: [
                       const Text(
                         'Squad Size',
-                        style: TextStyle(color: Colors.white70, fontSize: 16),
+                        style: TextStyle(color: inkSoft, fontSize: 16),
                       ),
                       Text(
                         '${boughtPlayers.length} players',
                         style: const TextStyle(
-                          color: Colors.white,
+                          color: ink,
                           fontSize: 24,
                           fontWeight: FontWeight.bold,
                         ),
@@ -238,7 +238,7 @@ class SquadScreen extends ConsumerWidget {
                   ? const Center(
                       child: Text(
                         'No players purchased yet.',
-                        style: TextStyle(color: Colors.white, fontSize: 18),
+                        style: TextStyle(color: ink, fontSize: 18),
                       ),
                     )
                   : ListView.builder(
@@ -247,25 +247,25 @@ class SquadScreen extends ConsumerWidget {
                       itemBuilder: (context, index) {
                         final result = boughtPlayers[index];
                         return Card(
-                          color: Colors.white12,
+                          color: Colors.white,
                           child: ListTile(
                             leading: CircleAvatar(
-                              backgroundColor: Colors.white24,
+                              backgroundColor: lineBlue,
                               child: Text(
                                 result.player.name[0],
-                                style: const TextStyle(color: Colors.white),
+                                style: const TextStyle(color: ink),
                               ),
                             ),
                             title: Text(
                               '${index + 1}. ${result.player.name}',
                               style: const TextStyle(
-                                color: Colors.white,
+                                color: ink,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
                             subtitle: Text(
                               result.player.category,
-                              style: const TextStyle(color: Colors.white70),
+                              style: const TextStyle(color: inkSoft),
                             ),
                             trailing: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -273,7 +273,7 @@ class SquadScreen extends ConsumerWidget {
                                 Text(
                                   '${result.finalPrice} pts',
                                   style: const TextStyle(
-                                    color: Colors.greenAccent,
+                                    color: winGreen,
                                     fontSize: 16,
                                     fontWeight: FontWeight.bold,
                                   ),

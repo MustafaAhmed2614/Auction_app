@@ -5,6 +5,7 @@ import '../providers/match_provider.dart';
 import '../providers/team_provider.dart';
 import '../models/match.dart';
 import '../models/innings.dart';
+import '../theme.dart';
 
 class LiveScoringScreen extends ConsumerStatefulWidget {
   final Match match;
@@ -162,13 +163,12 @@ class _LiveScoringScreenState extends ConsumerState<LiveScoringScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Live Scoring - Match ${widget.match.matchNumber}'),
-        backgroundColor: const Color(0xFF1B5E20),
       ),
       body: Container(
         height: double.infinity,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF1B5E20), Color(0xFF0D47A1)],
+            colors: [pageTop, pageBottom],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -193,7 +193,7 @@ class _LiveScoringScreenState extends ConsumerState<LiveScoringScreen> {
                         padding: const EdgeInsets.all(24.0),
                         child: Text(
                           widget.match.winner != null ? '${widget.match.winner!.name} Won!' : 'Match Tied!',
-                          style: const TextStyle(color: Color(0xFFFFD700), fontSize: 32, fontWeight: FontWeight.bold),
+                          style: const TextStyle(color: accent, fontSize: 32, fontWeight: FontWeight.bold),
                         ),
                       ),
                     const SizedBox(height: 16),
@@ -212,12 +212,12 @@ class _LiveScoringScreenState extends ConsumerState<LiveScoringScreen> {
 
      return Container(
        padding: const EdgeInsets.all(24),
-       color: Colors.black45,
+       color: Colors.white,
        child: Column(
          children: [
             Text(
               '${currentInnings.battingTeam.name} Batting',
-              style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+              style: const TextStyle(color: ink, fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
             Row(
@@ -226,14 +226,14 @@ class _LiveScoringScreenState extends ConsumerState<LiveScoringScreen> {
               children: [
                 Text(
                   '${currentInnings.runs}/${currentInnings.wickets}',
-                  style: const TextStyle(color: Color(0xFFFFD700), fontSize: 64, fontWeight: FontWeight.bold),
+                  style: const TextStyle(color: accent, fontSize: 64, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(width: 16),
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12.0),
                   child: Text(
                     '(${currentInnings.overs} Ov)',
-                    style: const TextStyle(color: Colors.white70, fontSize: 24),
+                    style: const TextStyle(color: inkSoft, fontSize: 24),
                   ),
                 ),
               ],
@@ -242,7 +242,7 @@ class _LiveScoringScreenState extends ConsumerState<LiveScoringScreen> {
               const SizedBox(height: 8),
               Text(
                 'Target: $target | Need ${target - currentInnings.runs} from ${(widget.match.totalOvers * 6) - currentInnings.ballsBowled} balls',
-                style: const TextStyle(color: Colors.greenAccent, fontSize: 16, fontWeight: FontWeight.bold),
+                style: const TextStyle(color: winGreen, fontSize: 16, fontWeight: FontWeight.bold),
               ),
             ]
          ],
@@ -268,7 +268,7 @@ class _LiveScoringScreenState extends ConsumerState<LiveScoringScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              _scoreBtn('4', () => _addRuns(4), color: Colors.blueAccent),
+              _scoreBtn('4', () => _addRuns(4), color: accent),
               _scoreBtn('6', () => _addRuns(6), color: Colors.deepPurpleAccent),
               _scoreBtn('W', _addWicket, color: Colors.redAccent),
             ],
@@ -288,7 +288,7 @@ class _LiveScoringScreenState extends ConsumerState<LiveScoringScreen> {
     );
   }
 
-  Widget _scoreBtn(String label, VoidCallback onTap, {Color color = Colors.white24, double width = 60}) {
+  Widget _scoreBtn(String label, VoidCallback onTap, {Color color = lineBlue, double width = 60}) {
     return InkWell(
       onTap: onTap,
       child: Container(
@@ -298,10 +298,10 @@ class _LiveScoringScreenState extends ConsumerState<LiveScoringScreen> {
           color: color,
           shape: width == 60 ? BoxShape.circle : BoxShape.rectangle,
           borderRadius: width != 60 ? BorderRadius.circular(16) : null,
-          boxShadow: [BoxShadow(color: Colors.black26, blurRadius: 4, offset: const Offset(0, 2))],
+          boxShadow: [BoxShadow(color: Color(0x14000000), blurRadius: 4, offset: const Offset(0, 2))],
         ),
         child: Center(
-          child: Text(label, style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+          child: Text(label, style: TextStyle(color: color == lineBlue ? ink : Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
         ),
       ),
     );

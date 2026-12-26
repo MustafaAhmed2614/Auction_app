@@ -5,6 +5,7 @@ import '../providers/team_provider.dart';
 import '../models/match.dart';
 import 'live_scoring_screen.dart';
 import '../providers/auth_provider.dart';
+import '../theme.dart';
 
 class MatchScheduleScreen extends ConsumerWidget {
   const MatchScheduleScreen({super.key});
@@ -24,21 +25,21 @@ class MatchScheduleScreen extends ConsumerWidget {
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          backgroundColor: Colors.grey[900],
-          title: const Text('Generate Schedule', style: TextStyle(color: Colors.white)),
+          backgroundColor: Colors.white,
+          title: const Text('Generate Schedule', style: TextStyle(color: ink)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text('How many overs per innings?', style: TextStyle(color: Colors.white70)),
+              const Text('How many overs per innings?', style: TextStyle(color: inkSoft)),
               const SizedBox(height: 16),
               TextField(
                 keyboardType: TextInputType.number,
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: ink),
                 decoration: const InputDecoration(
                   labelText: 'Overs',
-                  labelStyle: TextStyle(color: Colors.white54),
-                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Colors.white24)),
-                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Colors.green)),
+                  labelStyle: TextStyle(color: inkSoft),
+                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: lineBlue)),
+                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: accent)),
                 ),
                 onChanged: (val) {
                   selectedOvers = int.tryParse(val) ?? 5;
@@ -49,15 +50,15 @@ class MatchScheduleScreen extends ConsumerWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel', style: TextStyle(color: Colors.white54)),
+              child: const Text('Cancel', style: TextStyle(color: inkSoft)),
             ),
             ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFFFD700)),
+              style: ElevatedButton.styleFrom(backgroundColor: accent),
               onPressed: () {
                 Navigator.pop(ctx);
                 ref.read(matchProvider.notifier).generateSchedule(teams, overs: selectedOvers);
               },
-              child: const Text('Generate', style: TextStyle(color: Colors.black)),
+              child: const Text('Generate', style: TextStyle(color: Colors.white)),
             ),
           ],
         );
@@ -72,21 +73,21 @@ class MatchScheduleScreen extends ConsumerWidget {
       context: context,
       builder: (ctx) {
         return AlertDialog(
-          backgroundColor: Colors.grey[900],
-          title: const Text('Start Match', style: TextStyle(color: Colors.white)),
+          backgroundColor: Colors.white,
+          title: const Text('Start Match', style: TextStyle(color: ink)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('Initialize scoring for Match ${match.matchNumber}', style: const TextStyle(color: Colors.white70)),
+              Text('Initialize scoring for Match ${match.matchNumber}', style: const TextStyle(color: inkSoft)),
               const SizedBox(height: 16),
               TextField(
                 keyboardType: TextInputType.number,
-                style: const TextStyle(color: Colors.white),
+                style: const TextStyle(color: ink),
                 decoration: const InputDecoration(
                   labelText: 'Match Overs',
-                  labelStyle: TextStyle(color: Colors.white54),
-                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: Colors.white24)),
-                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: Colors.green)),
+                  labelStyle: TextStyle(color: inkSoft),
+                  enabledBorder: OutlineInputBorder(borderSide: BorderSide(color: lineBlue)),
+                  focusedBorder: OutlineInputBorder(borderSide: BorderSide(color: accent)),
                 ),
                 controller: TextEditingController(text: match.totalOvers.toString()),
                 onChanged: (val) {
@@ -98,10 +99,10 @@ class MatchScheduleScreen extends ConsumerWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx),
-              child: const Text('Cancel', style: TextStyle(color: Colors.white54)),
+              child: const Text('Cancel', style: TextStyle(color: inkSoft)),
             ),
             ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFFFD700)),
+              style: ElevatedButton.styleFrom(backgroundColor: accent),
               onPressed: () {
                 Navigator.pop(ctx);
                 
@@ -126,7 +127,7 @@ class MatchScheduleScreen extends ConsumerWidget {
                   MaterialPageRoute(builder: (_) => LiveScoringScreen(match: updatedMatch)),
                 );
               },
-              child: const Text('Start Scoring', style: TextStyle(color: Colors.black)),
+              child: const Text('Start Scoring', style: TextStyle(color: Colors.white)),
             ),
           ],
         );
@@ -141,7 +142,6 @@ class MatchScheduleScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('BPL Schedule'),
-        backgroundColor: const Color(0xFF1B5E20),
         actions: [
           IconButton(
             icon: const Icon(Icons.auto_awesome),
@@ -153,7 +153,7 @@ class MatchScheduleScreen extends ConsumerWidget {
       body: Container(
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF1B5E20), Color(0xFF0D47A1)],
+            colors: [pageTop, pageBottom],
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -162,8 +162,8 @@ class MatchScheduleScreen extends ConsumerWidget {
             ? Center(
                 child: ElevatedButton(
                   onPressed: () => _promptForOversAndGenerate(context, ref),
-                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFFFD700)),
-                  child: const Text('Generate Tournament Schedule', style: TextStyle(color: Colors.black)),
+                  style: ElevatedButton.styleFrom(backgroundColor: accent),
+                  child: const Text('Generate Tournament Schedule', style: TextStyle(color: Colors.white)),
                 ),
               )
             : ListView.builder(
@@ -182,11 +182,11 @@ class MatchScheduleScreen extends ConsumerWidget {
     final isAdmin = ref.watch(isAdminProvider);
 
     return Card(
-      color: Colors.white12,
+      color: Colors.white,
       margin: const EdgeInsets.only(bottom: 16),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: match.isCompleted ? Colors.green : Colors.white24, width: 1),
+        side: BorderSide(color: match.isCompleted ? accent : lineBlue, width: 1),
       ),
       child: InkWell(
         onTap: () {
@@ -216,7 +216,7 @@ class MatchScheduleScreen extends ConsumerWidget {
             children: [
               Text(
                 match.isFinal ? '🏆 BPL FINAL 🏆' : 'Match ${match.matchNumber}',
-                style: const TextStyle(color: Color(0xFFFFD700), fontWeight: FontWeight.bold, fontSize: 16),
+                style: const TextStyle(color: accent, fontWeight: FontWeight.bold, fontSize: 16),
               ),
               const SizedBox(height: 12),
               Row(
@@ -225,22 +225,22 @@ class MatchScheduleScreen extends ConsumerWidget {
                   Expanded(
                     child: Column(
                       children: [
-                         Text(match.team1.name, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold), textAlign: TextAlign.center),
+                         Text(match.team1.name, style: const TextStyle(color: ink, fontSize: 18, fontWeight: FontWeight.bold), textAlign: TextAlign.center),
                          if (match.isCompleted && match.firstInnings != null)
-                           Text('${match.firstInnings!.runs}/${match.firstInnings!.wickets}', style: const TextStyle(color: Colors.white70, fontSize: 16)),
+                           Text('${match.firstInnings!.runs}/${match.firstInnings!.wickets}', style: const TextStyle(color: inkSoft, fontSize: 16)),
                       ],
                     ),
                   ),
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 16.0),
-                    child: Text('VS', style: TextStyle(color: Colors.white54, fontSize: 16, fontWeight: FontWeight.bold)),
+                    child: Text('VS', style: TextStyle(color: inkSoft, fontSize: 16, fontWeight: FontWeight.bold)),
                   ),
                   Expanded(
                     child: Column(
                       children: [
-                         Text(match.team2.name, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold), textAlign: TextAlign.center),
+                         Text(match.team2.name, style: const TextStyle(color: ink, fontSize: 18, fontWeight: FontWeight.bold), textAlign: TextAlign.center),
                          if (match.isCompleted && match.secondInnings != null)
-                           Text('${match.secondInnings!.runs}/${match.secondInnings!.wickets}', style: const TextStyle(color: Colors.white70, fontSize: 16)),
+                           Text('${match.secondInnings!.runs}/${match.secondInnings!.wickets}', style: const TextStyle(color: inkSoft, fontSize: 16)),
                       ],
                     ),
                   ),
@@ -250,8 +250,8 @@ class MatchScheduleScreen extends ConsumerWidget {
                 const SizedBox(height: 12),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                  decoration: BoxDecoration(color: Colors.green.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(12)),
-                  child: Text('${match.winner!.name} Won', style: const TextStyle(color: Colors.greenAccent, fontWeight: FontWeight.bold)),
+                  decoration: BoxDecoration(color: accent.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(12)),
+                  child: Text('${match.winner!.name} Won', style: const TextStyle(color: winGreen, fontWeight: FontWeight.bold)),
                 )
               ]
             ],

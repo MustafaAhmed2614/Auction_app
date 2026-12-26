@@ -106,9 +106,10 @@ class AuctionNotifier extends Notifier<AuctionState> {
     ref.watch(auctionRepositoryProvider).watchCurrentAuction().listen((
       newState,
     ) {
-      if (newState != null) {
-        state = newState;
-      }
+      // A missing document means the auction was reset: stop the countdown
+      // so it doesn't write the old auction back.
+      if (newState == null) _timer?.cancel();
+      state = newState ?? AuctionState();
     }, onError: (e) {
       // Ignore permission errors on logout
     });

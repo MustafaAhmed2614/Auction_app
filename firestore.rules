@@ -24,20 +24,31 @@ service cloud.firestore {
       return signedIn() && (isAdmin() || userTeamId() == teamId);
     }
 
+    // A bidder may only raise the bid for their own team while bidding is open.
+    // The app rewrites the whole document, so compare which values changed.
     function validTeamBidUpdate() {
       let teamDoc = get(/databases/$(database)/documents/teams/$(userTeamId())).data;
-      return request.resource.data.currentBid > resource.data.currentBid &&
-        teamDoc.get('remainingPoints', 0) >= request.resource.data.currentBid &&
-        request.resource.data.leadingTeam.id == userTeamId();
+      return resource.data.isAuctionActive == true &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['currentBid', 'leadingTeam', 'timeRemaining']) &&
+        request.resource.data.timeRemaining == 20 &&
+        request.resource.data.currentBid is int &&
+        request.resource.data.currentBid > resource.data.currentBid &&
+        teamDoc.remainingPoints >= request.resource.data.currentBid &&
+        request.resource.data.leadingTeam.id == userTeamId() &&
+        request.resource.data.leadingTeam.name == teamDoc.name;
     }
 
     match /users/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
-      allow create: if signedIn() && request.auth.uid == uid && 
+      // Only an admin may set teamId or change role.
+      allow create: if signedIn() && request.auth.uid == uid &&
+                    !request.resource.data.keys().hasAny(['teamId']) &&
                     (!request.resource.data.keys().hasAny(['role']) || request.resource.data.role == 'user');
       allow update: if signedIn() && (
-        isAdmin() || 
-        (request.auth.uid == uid && request.resource.data.get('role', 'user') == resource.data.get('role', 'user'))
+        isAdmin() ||
+        (request.auth.uid == uid &&
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['role', 'teamId']))
       );
       allow delete: if signedIn() && isAdmin();
     }
@@ -57,7 +68,7 @@ service cloud.firestore {
       allow create, delete: if isAdmin();
       allow update: if signedIn() && (
         isAdmin() || 
-        (docId == 'current' && isTeamBidder())
+        (docId == 'current' && isTeamBidder() && validTeamBidUpdate())
       );
     }
 
@@ -69,6 +80,17 @@ service cloud.firestore {
     match /matches/{docId} {
       allow read: if signedIn();
       allow write: if isAdmin();
+    }
+
+    // Manual cricket scoring: everyone signed in can follow, admins score.
+    match /cup_tournaments/{tournamentId} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+
+      match /matches/{matchId} {
+        allow read: if signedIn();
+        allow write: if isAdmin();
+      }
     }
 
     match /team_watchlists/{teamId} {

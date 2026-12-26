@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import '../theme.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -124,7 +125,7 @@ class _LoginScreenState extends State<LoginScreen> {
         width: double.infinity,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFF1B5E20), Color(0xFF0D47A1)],
+            colors: [pageTop, pageBottom],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
           ),
@@ -136,7 +137,7 @@ class _LoginScreenState extends State<LoginScreen> {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 420),
                 child: Card(
-                  color: Colors.black38,
+                  color: Colors.white,
                   child: Padding(
                     padding: const EdgeInsets.all(20),
                     child: Form(
@@ -147,7 +148,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           const Text(
                             'Auction Login',
                             style: TextStyle(
-                              color: Colors.white,
+                              color: ink,
                               fontSize: 28,
                               fontWeight: FontWeight.bold,
                             ),
@@ -157,10 +158,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           TextFormField(
                             controller: _emailController,
                             keyboardType: TextInputType.emailAddress,
-                            style: const TextStyle(color: Colors.white),
+                            style: const TextStyle(color: ink),
                             decoration: const InputDecoration(
                               labelText: 'Email',
-                              labelStyle: TextStyle(color: Colors.white70),
+                              labelStyle: TextStyle(color: inkSoft),
                             ),
                             validator: (value) {
                               if (value == null || value.trim().isEmpty) {
@@ -176,10 +177,10 @@ class _LoginScreenState extends State<LoginScreen> {
                           TextFormField(
                             controller: _passwordController,
                             obscureText: true,
-                            style: const TextStyle(color: Colors.white),
+                            style: const TextStyle(color: ink),
                             decoration: const InputDecoration(
                               labelText: 'Password',
-                              labelStyle: TextStyle(color: Colors.white70),
+                              labelStyle: TextStyle(color: inkSoft),
                             ),
                             validator: (value) {
                               if (value == null || value.length < 6) {
@@ -192,8 +193,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           ElevatedButton(
                             onPressed: _loading ? null : _submit,
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFFFFD700),
-                              foregroundColor: Colors.black,
+                              backgroundColor: accent,
+                              foregroundColor: Colors.white,
                             ),
                             child: Text(_isSignup ? 'Create Account' : 'Login'),
                           ),
@@ -209,7 +210,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               _isSignup
                                   ? 'Already have an account? Login'
                                   : 'New user? Create account',
-                              style: const TextStyle(color: Colors.white),
+                              style: const TextStyle(color: ink),
                             ),
                           ),
                         ],
